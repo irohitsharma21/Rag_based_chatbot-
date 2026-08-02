@@ -5,8 +5,10 @@ A fast, resource-efficient Retrieval-Augmented Generation (RAG) system using **F
 ## Features
 
 - **Document Parsing:** Ultra-fast PDF parsing using PyMuPDF.
-- **Local Embeddings:** Runs `all-MiniLM-L6-v2` locally via sentence-transformers (runs fast on CPU).
-- **Fast Search:** In-memory vector similarity search using FAISS.
+- **Semantic Chunking:** Custom text chunking that respects legal boundaries (Articles, Chapters, Sections).
+- **Two-Stage Retrieval:** 
+  1. Fast dense vector search via FAISS and `all-MiniLM-L6-v2`.
+  2. Precision Cross-Encoder reranking via `ms-marco-MiniLM-L-6-v2`.
 - **Lightning LLM:** Utilizes Groq for inference at 300-800 tokens/sec.
 - **Dynamic UI:** Real-time animated pipeline stages and SSE text streaming.
 - **Knowledge Bases:** Create, manage, and query isolated document collections.
